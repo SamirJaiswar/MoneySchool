@@ -1,0 +1,17 @@
+name: Generate Keystore
+on: workflow_dispatch
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Keystore and Base64
+        run: |
+          keytool -genkey -v -keystore release.keystore -alias moneyschool-key -keyalg RSA -keysize 2048 -validity 10000 -storepass MoneySchool123! -keypass MoneySchool123! -dname "CN=SamirJaiswar, OU=Dev, O=MoneySchool, L=Unknown, S=Unknown, C=IN"
+          base64 -w 0 release.keystore > keystore_base64.txt
+      - name: Upload Keystore Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-credentials
+          path: |
+            release.keystore
+            keystore_base64.txt
