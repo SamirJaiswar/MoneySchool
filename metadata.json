@@ -1,0 +1,6 @@
+{
+  "name": "MoneySchool",
+  "description": "Build Your Life. Master Your Money. An interactive 2D isometric financial life simulation game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
